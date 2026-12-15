@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Passion Bât'Rénov : maquette du nouveau site</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Questrial&display=swap">
+<style>
+body{margin:0;font-family:'Questrial',system-ui,sans-serif;color:#2C334A;background:#fff}
+a{color:#2C334A;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:12px;font-size:17px;font-weight:700;box-sizing:border-box}
+.btn:hover{filter:brightness(0.95)}
+.mbar{display:none}
+@media (max-width:700px){.mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;gap:8px;padding:10px;background:#fff;box-shadow:0 -4px 16px rgba(44,51,74,.18)}.hide-m{display:none !important}}
+
+.vh{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+.dot{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#F5B041;color:#2C334A;font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center;cursor:pointer;border:3px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.35);animation:pl 2s infinite;box-sizing:border-box}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(245,176,65,.7)}70%{box-shadow:0 0 0 16px rgba(245,176,65,0)}100%{box-shadow:0 0 0 0 rgba(245,176,65,0)}}
+.hp{display:none;position:absolute;left:20px;top:20px;width:340px;max-width:calc(100% - 40px);background:#fff;color:#2C334A;border-radius:16px;padding:22px;box-sizing:border-box;box-shadow:0 8px 28px rgba(0,0,0,.28)}
+#hs1:checked~.hp1,#hs2:checked~.hp2,#hs3:checked~.hp3,#hs4:checked~.hp4{display:block}
+#hs1:checked~.ov .d1,#hs2:checked~.ov .d2,#hs3:checked~.ov .d3,#hs4:checked~.ov .d4{background:#2C334A;color:#fff;animation:none}
+.opt{display:block;padding:12px 16px;border:1px solid #B8C0D0;border-radius:12px;font-size:16px;cursor:pointer;margin-bottom:8px}
+.er{display:none}
+.est input:checked+.opt{background:#2C334A;color:#fff;border-color:#2C334A}
+@media (max-width:700px){.hp{position:relative;left:auto;top:auto;width:auto;max-width:none;margin:12px;box-shadow:none;border:1px solid #D5DBE6}.dot{width:40px;height:40px;margin:-20px 0 0 -20px}}
+.est:has(#t1:checked):has(#g1:checked):has(#s1:checked) .e111{display:block}
+.est:has(#t1:checked):has(#g1:checked):has(#s2:checked) .e112{display:block}
+.est:has(#t1:checked):has(#g1:checked):has(#s3:checked) .e113{display:block}
+.est:has(#t1:checked):has(#g1:checked):has(#s4:checked) .e114{display:block}
+.est:has(#t1:checked):has(#g2:checked):has(#s1:checked) .e121{display:block}
+.est:has(#t1:checked):has(#g2:checked):has(#s2:checked) .e122{display:block}
+.est:has(#t1:checked):has(#g2:checked):has(#s3:checked) .e123{display:block}
+.est:has(#t1:checked):has(#g2:checked):has(#s4:checked) .e124{display:block}
+.est:has(#t1:checked):has(#g3:checked):has(#s1:checked) .e131{display:block}
+.est:has(#t1:checked):has(#g3:checked):has(#s2:checked) .e132{display:block}
+.est:has(#t1:checked):has(#g3:checked):has(#s3:checked) .e133{display:block}
+.est:has(#t1:checked):has(#g3:checked):has(#s4:checked) .e134{display:block}
+.est:has(#t2:checked):has(#g1:checked):has(#s1:checked) .e211{display:block}
+.est:has(#t2:checked):has(#g1:checked):has(#s2:checked) .e212{display:block}
+.est:has(#t2:checked):has(#g1:checked):has(#s3:checked) .e213{display:block}
+.est:has(#t2:checked):has(#g1:checked):has(#s4:checked) .e214{display:block}
+.est:has(#t2:checked):has(#g2:checked):has(#s1:checked) .e221{display:block}
+.est:has(#t2:checked):has(#g2:checked):has(#s2:checked) .e222{display:block}
+.est:has(#t2:checked):has(#g2:checked):has(#s3:checked) .e223{display:block}
+.est:has(#t2:checked):has(#g2:checked):has(#s4:checked) .e224{display:block}
+.est:has(#t2:checked):has(#g3:checked):has(#s1:checked) .e231{display:block}
+.est:has(#t2:checked):has(#g3:checked):has(#s2:checked) .e232{display:block}
+.est:has(#t2:checked):has(#g3:checked):has(#s3:checked) .e233{display:block}
+.est:has(#t2:checked):has(#g3:checked):has(#s4:checked) .e234{display:block}
+.est:has(#t3:checked):has(#g1:checked):has(#s1:checked) .e311{display:block}
+.est:has(#t3:checked):has(#g1:checked):has(#s2:checked) .e312{display:block}
+.est:has(#t3:checked):has(#g1:checked):has(#s3:checked) .e313{display:block}
+.est:has(#t3:checked):has(#g1:checked):has(#s4:checked) .e314{display:block}
+.est:has(#t3:checked):has(#g2:checked):has(#s1:checked) .e321{display:block}
+.est:has(#t3:checked):has(#g2:checked):has(#s2:checked) .e322{display:block}
+.est:has(#t3:checked):has(#g2:checked):has(#s3:checked) .e323{display:block}
+.est:has(#t3:checked):has(#g2:checked):has(#s4:checked) .e324{display:block}
+.est:has(#t3:checked):has(#g3:checked):has(#s1:checked) .e331{display:block}
+.est:has(#t3:checked):has(#g3:checked):has(#s2:checked) .e332{display:block}
+.est:has(#t3:checked):has(#g3:checked):has(#s3:checked) .e333{display:block}
+.est:has(#t3:checked):has(#g3:checked):has(#s4:checked) .e334{display:block}
+.est:has(#t4:checked):has(#g1:checked):has(#s1:checked) .e411{display:block}
+.est:has(#t4:checked):has(#g1:checked):has(#s2:checked) .e412{display:block}
+.est:has(#t4:checked):has(#g1:checked):has(#s3:checked) .e413{display:block}
+.est:has(#t4:checked):has(#g1:checked):has(#s4:checked) .e414{display:block}
+.est:has(#t4:checked):has(#g2:checked):has(#s1:checked) .e421{display:block}
+.est:has(#t4:checked):has(#g2:checked):has(#s2:checked) .e422{display:block}
+.est:has(#t4:checked):has(#g2:checked):has(#s3:checked) .e423{display:block}
+.est:has(#t4:checked):has(#g2:checked):has(#s4:checked) .e424{display:block}
+.est:has(#t4:checked):has(#g3:checked):has(#s1:checked) .e431{display:block}
+.est:has(#t4:checked):has(#g3:checked):has(#s2:checked) .e432{display:block}
+.est:has(#t4:checked):has(#g3:checked):has(#s3:checked) .e433{display:block}
+.est:has(#t4:checked):has(#g3:checked):has(#s4:checked) .e434{display:block}
+
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+img{max-width:100%}
+@media (max-width:700px){
+body{padding-bottom:84px}
+h1{font-size:31px !important;line-height:1.15 !important}
+h2{font-size:25px !important;line-height:1.2 !important}
+[style*="padding:64px 24px"]{padding:40px 18px !important}
+[style*="padding:72px 24px 24px"]{padding:44px 18px 16px !important}
+[style*="padding:56px 24px 8px"]{padding:36px 18px 8px !important}
+[style*="padding:28px 24px"]{padding:20px 18px !important}
+[style*="padding:12px 24px"]{padding:10px 16px !important}
+[style*="gap:48px"]{gap:28px !important}
+[style*="font-size:19px"]{font-size:17px !important}
+[style*="font-size:34px"]{font-size:26px !important}
+[style*="padding:28px"][style*="border-radius:16px"]{padding:20px !important}
+.btn{width:100%;box-sizing:border-box}
+.mbar .btn{width:auto}
+.ov{bottom:auto !important;aspect-ratio:16/9}
+.hp{margin:12px}
+.opt{padding:14px 16px}
+a[href^="tel"]{white-space:nowrap}
+}
+</style></head><body>
+<div style="width:100%;background:#fff;color:#2C334A">
+
+<div style="position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid #E3E7EE">
+<div style="max-width:1160px;margin:0 auto;padding:12px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
+<a href="#haut" style="display:flex;align-items:center;gap:12px">
+<svg width="44" height="44" viewBox="0 0 48 48" role="img" aria-label="Logo Passion Bât'Rénov"><path d="M8 24 L24 6 L40 24 V43 H8 Z" fill="#2C334A"/><path d="M24 37 C15 31 15 24 20 24 C22 24 24 26 24 26 C24 26 26 24 28 24 C33 24 33 31 24 37Z" fill="#fff"/></svg>
+<span style="font-size:20px;line-height:1.1">Passion Bât'Rénov<br><span style="font-size:13px;color:#4A5168">Rénovation intérieure · Île-de-France</span></span>
+</a>
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+<a href="tel:+33175269152" style="font-size:20px;font-weight:700;padding:8px 4px">01 75 26 91 52</a>
+<a class="btn hide-m" href="#devis" style="background:#F5B041;color:#2C334A">Devis gratuit</a>
+</div>
+</div>
+</div>
+
+<div id="haut" style="background:#2C334A;color:#fff">
+<div style="max-width:1160px;margin:0 auto;padding:64px 24px;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+<div style="flex:1 1 480px;min-width:0">
+<div style="display:inline-block;padding:6px 14px;border-radius:999px;background:#20455E;color:#DCE4F2;font-size:14px;margin-bottom:20px">Qualibat · RGE · Devis gratuit avec déplacement</div>
+<h1 style="margin:0 0 20px;font-size:46px;line-height:1.1;font-weight:400">Rénovation intérieure dans les Yvelines et en Île-de-France</h1>
+<p style="margin:0 0 32px;font-size:19px;line-height:1.5;color:#DCE4F2;max-width:560px">Un seul interlocuteur du devis à la fin du chantier. Nous venons chez vous chiffrer votre projet, gratuitement.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<a class="btn" href="#devis" style="background:#F5B041;color:#2C334A">Obtenir mon devis gratuit</a>
+<a class="btn" href="tel:+33175269152" style="border:2px solid #fff;color:#fff">Appeler le 01 75 26 91 52</a>
+</div>
+<div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:24px;font-size:15px;color:#DCE4F2">
+<span>Devis gratuit, déplacement inclus</span><span>Artisans qualifiés Qualibat et RGE</span><span>[NOTE]/5 sur [NOMBRE] avis</span>
+</div>
+</div>
+<form id="devis" style="flex:1 1 360px;min-width:0;background:#fff;color:#2C334A;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:14px;box-sizing:border-box">
+<div style="font-size:24px">Votre devis gratuit en 1 minute</div>
+<div style="font-size:15px;color:#4A5168;margin-top:-6px">Étape 1 : touchez votre projet. Étape 2 : laissez votre numéro.</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<span style="padding:10px 14px;border-radius:999px;border:2px solid #2C334A;background:#2C334A;color:#fff;font-size:15px">Salle de bain</span>
+<span style="padding:10px 14px;border-radius:999px;border:1px solid #B8C0D0;font-size:15px">Peinture</span>
+<span style="padding:10px 14px;border-radius:999px;border:1px solid #B8C0D0;font-size:15px">Sols</span>
+<span style="padding:10px 14px;border-radius:999px;border:1px solid #B8C0D0;font-size:15px">Isolation</span>
+<span style="padding:10px 14px;border-radius:999px;border:1px solid #B8C0D0;font-size:15px">Fenêtres</span>
+<span style="padding:10px 14px;border-radius:999px;border:1px solid #B8C0D0;font-size:15px">Autre</span>
+</div>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px">Votre nom<input type="text" placeholder="Prénom Nom" style="height:48px;border:1px solid #B8C0D0;border-radius:10px;padding:0 14px;font-size:16px;font-family:inherit"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px">Votre téléphone<input type="tel" placeholder="06 00 00 00 00" style="height:48px;border:1px solid #B8C0D0;border-radius:10px;padding:0 14px;font-size:16px;font-family:inherit"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px">Votre ville<input type="text" placeholder="Ex : votre commune" style="height:48px;border:1px solid #B8C0D0;border-radius:10px;padding:0 14px;font-size:16px;font-family:inherit"></label>
+<button type="button" class="btn" style="background:#F5B041;color:#2C334A;border:0;font-family:inherit;cursor:pointer;width:100%">Je veux mon devis gratuit</button>
+<div style="font-size:14px;text-align:center">Ou appelez-nous : <a href="tel:+33175269152" style="font-weight:700">01 75 26 91 52</a></div>
+<div style="font-size:13px;color:#4A5168;text-align:center">Sans engagement. Vos coordonnées ne sont jamais revendues.</div>
+</form>
+</div>
+</div>
+
+<div style="background:#F4F6F8">
+<div style="max-width:1160px;margin:0 auto;padding:28px 24px;display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;font-size:16px">
+<span><b>Qualibat</b> et <b>RGE</b></span><span>Devis gratuit sur place</span><span>Un chef de projet dédié</span><span>Île-de-France · Oise · Eure-et-Loir</span>
+</div>
+</div>
+
+
+<div style="max-width:1160px;margin:0 auto;padding:56px 24px 8px">
+<h2 style="margin:0 0 8px;font-size:36px;font-weight:400">Touchez un point, découvrez nos réalisations</h2>
+<p style="margin:0 0 24px;font-size:17px;color:#4A5168">Salle de bain, sols, murs, plomberie : chaque chantier avec les travaux faits et sa durée.</p>
+<div style="position:relative;border-radius:20px;overflow:hidden;background:#E8ECF3">
+<input class="vh" type="radio" name="hs" id="hs1" checked><input class="vh" type="radio" name="hs" id="hs2"><input class="vh" type="radio" name="hs" id="hs3"><input class="vh" type="radio" name="hs" id="hs4">
+<div style="width:100%;aspect-ratio:16 / 9;background:#D9DFEA;overflow:hidden"><img src="hero.jpg" alt="Salle de bain rénovée avec douche vitrée" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+<div class="ov" style="position:absolute;left:0;right:0;top:0;bottom:0"><label for="hs1" class="dot d1" style="left:39%;top:35%" title="Salle de bain">1</label><label for="hs2" class="dot d2" style="left:61%;top:90%" title="Sols">2</label><label for="hs3" class="dot d3" style="left:66%;top:18%" title="Murs et plafonds">3</label><label for="hs4" class="dot d4" style="left:72%;top:60%" title="Vasque et plomberie">4</label></div>
+<div class="hp hp1"><div style="font-size:13px;color:#4A5168">Réalisation · [VILLE]</div><div style="font-size:24px;margin:4px 0 8px">Salle de bain</div><div style="font-size:16px;line-height:1.5;color:#4A5168">Douche vitrée, carrelage grand format et robinetterie.<br>Travaux : [DÉMOLITION, PLOMBERIE, CARRELAGE].<br>Durée : [X] semaines.</div><a class="btn" href="#devis" style="margin-top:14px;width:100%;background:#F5B041;color:#2C334A">Je veux le même résultat</a></div><div class="hp hp2"><div style="font-size:13px;color:#4A5168">Réalisation · [VILLE]</div><div style="font-size:24px;margin:4px 0 8px">Sols</div><div style="font-size:16px;line-height:1.5;color:#4A5168">Carrelage grand format posé avec soin, plinthes comprises.<br>Travaux : [DÉPOSE, NIVELAGE, POSE CARRELAGE].<br>Durée : [X] semaines.</div><a class="btn" href="#devis" style="margin-top:14px;width:100%;background:#F5B041;color:#2C334A">Je veux le même résultat</a></div><div class="hp hp3"><div style="font-size:13px;color:#4A5168">Réalisation · [VILLE]</div><div style="font-size:24px;margin:4px 0 8px">Murs et plafonds</div><div style="font-size:16px;line-height:1.5;color:#4A5168">Murs enduits et peints, éclairage et finitions.<br>Travaux : [ENDUIT, PEINTURE].<br>Durée : [X] semaines.</div><a class="btn" href="#devis" style="margin-top:14px;width:100%;background:#F5B041;color:#2C334A">Je veux le même résultat</a></div><div class="hp hp4"><div style="font-size:13px;color:#4A5168">Réalisation · [VILLE]</div><div style="font-size:24px;margin:4px 0 8px">Vasque et plomberie</div><div style="font-size:16px;line-height:1.5;color:#4A5168">Meuble-vasque sur mesure, plan de travail et plomberie.<br>Travaux : [MEUBLE, PLAN, PLOMBERIE].<br>Durée : [X] semaines.</div><a class="btn" href="#devis" style="margin-top:14px;width:100%;background:#F5B041;color:#2C334A">Je veux le même résultat</a></div>
+</div>
+<p style="margin:10px 0 0;font-size:13px;color:#4A5168">Photos libres de droits (Unsplash, Pexels), à remplacer par les vraies photos de chantier de Passion Bât'Rénov.</p>
+</div>
+
+<div style="max-width:1160px;margin:0 auto;padding:72px 24px 24px">
+<h2 style="margin:0 0 8px;font-size:36px;font-weight:400">Quel est votre projet ?</h2>
+<p style="margin:0 0 32px;font-size:17px;color:#4A5168">Choisissez-le, nous vous envoyons un devis adapté.</p>
+<div style="display:flex;flex-wrap:wrap;gap:20px">
+<a href="#devis" style="flex:1 1 320px;min-width:0;border:1px solid #D5DBE6;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:10px;box-sizing:border-box">
+<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#20455E" stroke-width="1.6" aria-hidden="true"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3zM6 12V6a2 2 0 0 1 4 0M7 19l-1 2M17 19l1 2"/></svg>
+<div style="font-size:22px">Salle de bain</div>
+<div style="font-size:15px;color:#4A5168;line-height:1.5">Douche, baignoire, carrelage, plomberie et sanitaires, sans courir après chaque artisan.</div>
+<div style="font-weight:700;color:#20455E">Demander un devis →</div></a>
+<a href="#devis" style="flex:1 1 320px;min-width:0;border:1px solid #D5DBE6;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:10px;box-sizing:border-box">
+<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#20455E" stroke-width="1.6" aria-hidden="true"><rect x="4" y="3" width="14" height="6" rx="1"/><path d="M18 6h2v5h-8v3M12 14v7"/></svg>
+<div style="font-size:22px">Peinture et plâtrerie</div>
+<div style="font-size:15px;color:#4A5168;line-height:1.5">Murs, plafonds, enduits : une finition propre et un chantier protégé.</div>
+<div style="font-weight:700;color:#20455E">Demander un devis →</div></a>
+<a href="#devis" style="flex:1 1 320px;min-width:0;border:1px solid #D5DBE6;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:10px;box-sizing:border-box">
+<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#20455E" stroke-width="1.6" aria-hidden="true"><path d="M3 8l9-4 9 4-9 4-9-4zM3 12l9 4 9-4M3 16l9 4 9-4"/></svg>
+<div style="font-size:22px">Sols et revêtements</div>
+<div style="font-size:15px;color:#4A5168;line-height:1.5">Parquet, carrelage, revêtements muraux : pose soignée, nivelage compris.</div>
+<div style="font-weight:700;color:#20455E">Demander un devis →</div></a>
+<a href="#devis" style="flex:1 1 320px;min-width:0;border:1px solid #D5DBE6;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:10px;box-sizing:border-box">
+<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#20455E" stroke-width="1.6" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10M9 20v-6h6v6"/></svg>
+<div style="font-size:22px">Isolation et cloisons (RGE)</div>
+<div style="font-size:15px;color:#4A5168;line-height:1.5">Moins de bruit, moins de factures de chauffage. Travaux éligibles aux aides selon votre dossier.</div>
+<div style="font-weight:700;color:#20455E">Demander un devis →</div></a>
+<a href="#devis" style="flex:1 1 320px;min-width:0;border:1px solid #D5DBE6;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:10px;box-sizing:border-box">
+<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#20455E" stroke-width="1.6" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M12 3v18M5 12h14"/></svg>
+<div style="font-size:22px">Fenêtres et menuiseries</div>
+<div style="font-size:15px;color:#4A5168;line-height:1.5">Fenêtres, verrières, portes à galandage : lumière en plus, déperdition en moins.</div>
+<div style="font-weight:700;color:#20455E">Demander un devis →</div></a>
+<a href="#devis" style="flex:1 1 320px;min-width:0;border:1px solid #D5DBE6;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:10px;box-sizing:border-box">
+<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#20455E" stroke-width="1.6" aria-hidden="true"><path d="M13 2L5 13h6l-1 9 8-11h-6l1-9z"/></svg>
+<div style="font-size:22px">Électricité et plomberie</div>
+<div style="font-size:15px;color:#4A5168;line-height:1.5">Mise aux normes, tableau, points d'eau : tout est coordonné avec le reste du chantier.</div>
+<div style="font-weight:700;color:#20455E">Demander un devis →</div></a>
+</div>
+<p style="margin:24px 0 0;font-size:15px;color:#4A5168">Nous réalisons aussi la maçonnerie, les échafaudages et la gestion des sinistres.</p>
+</div>
+
+<div style="background:#2C334A;color:#fff;margin-top:48px">
+<div style="max-width:1160px;margin:0 auto;padding:64px 24px">
+<h2 style="margin:0 0 8px;font-size:36px;font-weight:400;text-align:center">Rénover sereinement, c'est possible</h2>
+<p style="margin:0 0 32px;font-size:17px;color:#DCE4F2;text-align:center">Nous prenons en charge ce qui fait peur dans les travaux.</p>
+<div style="display:flex;flex-wrap:wrap;gap:20px"><div style="flex:1 1 240px;min-width:0;background:#fff;color:#2C334A;border-radius:16px;padding:24px;box-sizing:border-box"><div style="width:36px;height:4px;background:#F5B041;border-radius:2px;margin-bottom:14px"></div><div style="font-size:21px;margin-bottom:8px">Un devis poste par poste</div><div style="font-size:16px;line-height:1.5;color:#4A5168">Vous savez exactement où va chaque euro avant de signer.</div></div><div style="flex:1 1 240px;min-width:0;background:#fff;color:#2C334A;border-radius:16px;padding:24px;box-sizing:border-box"><div style="width:36px;height:4px;background:#F5B041;border-radius:2px;margin-bottom:14px"></div><div style="font-size:21px;margin-bottom:8px">Un interlocuteur réactif</div><div style="font-size:16px;line-height:1.5;color:#4A5168">Un chef de projet dédié, joignable, qui répond vite.</div></div><div style="flex:1 1 240px;min-width:0;background:#fff;color:#2C334A;border-radius:16px;padding:24px;box-sizing:border-box"><div style="width:36px;height:4px;background:#F5B041;border-radius:2px;margin-bottom:14px"></div><div style="font-size:21px;margin-bottom:8px">Une équipe à l'écoute</div><div style="font-size:16px;line-height:1.5;color:#4A5168">Nous adaptons le projet à vos envies et à votre budget.</div></div><div style="flex:1 1 240px;min-width:0;background:#fff;color:#2C334A;border-radius:16px;padding:24px;box-sizing:border-box"><div style="width:36px;height:4px;background:#F5B041;border-radius:2px;margin-bottom:14px"></div><div style="font-size:21px;margin-bottom:8px">Des artisans qualifiés</div><div style="font-size:16px;line-height:1.5;color:#4A5168">Qualibat et RGE. Des finitions au niveau de vos attentes.</div></div></div>
+</div>
+</div>
+
+<div style="background:#20455E;color:#fff">
+<div style="max-width:1160px;margin:0 auto;padding:64px 24px">
+<h2 style="margin:0 0 8px;font-size:36px;font-weight:400">Votre projet, étape par étape</h2>
+<p style="margin:0 0 36px;font-size:17px;color:#DCE4F2">Vous savez exactement où vous allez.</p>
+<div style="display:flex;flex-wrap:wrap;gap:28px"><div style="flex:1 1 190px;min-width:0"><div style="font-size:40px;color:#F5B041;line-height:1">01</div><div style="font-size:20px;margin:8px 0">Estimation en ligne</div><div style="font-size:15px;line-height:1.5;color:#DCE4F2">Choisissez votre projet et obtenez une fourchette de prix en 1 minute.</div></div><div style="flex:1 1 190px;min-width:0"><div style="font-size:40px;color:#F5B041;line-height:1">02</div><div style="font-size:20px;margin:8px 0">Visite et devis</div><div style="font-size:15px;line-height:1.5;color:#DCE4F2">Nous venons chez vous, mesurons et remettons un devis complet, gratuit.</div></div><div style="flex:1 1 190px;min-width:0"><div style="font-size:40px;color:#F5B041;line-height:1">03</div><div style="font-size:20px;margin:8px 0">Choix et planning</div><div style="font-size:15px;line-height:1.5;color:#DCE4F2">Nous fixons avec vous les matériaux, les finitions et le calendrier.</div></div><div style="flex:1 1 190px;min-width:0"><div style="font-size:40px;color:#F5B041;line-height:1">04</div><div style="font-size:20px;margin:8px 0">Réalisation</div><div style="font-size:15px;line-height:1.5;color:#DCE4F2">Votre chef de projet coordonne les artisans du début à la fin.</div></div><div style="flex:1 1 190px;min-width:0"><div style="font-size:40px;color:#F5B041;line-height:1">05</div><div style="font-size:20px;margin:8px 0">Réception</div><div style="font-size:15px;line-height:1.5;color:#DCE4F2">Vous recevez un compte rendu régulier, puis la remise des clés.</div></div></div>
+<div style="margin-top:36px"><a class="btn" href="#devis" style="background:#F5B041;color:#2C334A">Commencer par mon devis gratuit</a></div>
+</div>
+</div>
+
+<div style="max-width:1160px;margin:0 auto;padding:72px 24px 24px">
+<h2 style="margin:0 0 8px;font-size:36px;font-weight:400;text-align:center">Estimez votre projet en 1 minute</h2>
+<p style="margin:0 0 28px;font-size:17px;color:#4A5168;text-align:center">Trois choix, une fourchette de prix. Gratuit et sans engagement.</p>
+<div class="est" style="background:#F4F6F8;border-radius:20px;padding:28px;display:flex;flex-wrap:wrap;gap:32px;box-sizing:border-box">
+<div style="flex:1 1 220px;min-width:0;position:relative"><div style="font-size:19px;margin-bottom:12px">Type de projet</div><input class="vh" type="radio" name="t" id="t1"><label class="opt" for="t1">Rafraîchissement</label><input class="vh" type="radio" name="t" id="t2" checked><label class="opt" for="t2">Rénovation complète</label><input class="vh" type="radio" name="t" id="t3"><label class="opt" for="t3">Rénovation lourde</label><input class="vh" type="radio" name="t" id="t4"><label class="opt" for="t4">Salle de bain ou cuisine</label></div>
+<div style="flex:1 1 200px;min-width:0;position:relative"><div style="font-size:19px;margin-bottom:12px">Gamme de finitions</div><input class="vh" type="radio" name="g" id="g1"><label class="opt" for="g1">Économique</label><input class="vh" type="radio" name="g" id="g2" checked><label class="opt" for="g2">Confort</label><input class="vh" type="radio" name="g" id="g3"><label class="opt" for="g3">Premium</label></div>
+<div style="flex:1 1 200px;min-width:0;position:relative"><div style="font-size:19px;margin-bottom:12px">Surface à rénover</div><input class="vh" type="radio" name="s" id="s1"><label class="opt" for="s1">Moins de 30 m²</label><input class="vh" type="radio" name="s" id="s2" checked><label class="opt" for="s2">30 à 60 m²</label><input class="vh" type="radio" name="s" id="s3"><label class="opt" for="s3">60 à 100 m²</label><input class="vh" type="radio" name="s" id="s4"><label class="opt" for="s4">Plus de 100 m²</label></div>
+<div style="flex:1.3 1 320px;min-width:0;background:#20455E;color:#fff;border-radius:16px;padding:28px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center"><div style="font-size:16px;color:#DCE4F2;margin-bottom:8px">Estimation de votre projet</div><div class="er e111"><div style="font-size:34px;line-height:1.2">Entre 2 600 € et 5 100 €</div><div style="margin-top:10px;font-size:15px;line-height:1.5;color:#DCE4F2">Rafraîchissement, Moins de 30 m², gamme économique. Estimation indicative : le prix réel dépend de l'état du bien et de l'accès au chantier.</div></div><div class="er e112"><div style="font-size:34px;line-height:1.2">Entre 5 700 € et 11 500 €</div><div style="margin-top:10px;font-size:15px;line-height:1.5;color:#DCE4F2">Rafraîchissement, 30 à 60 m², gamme économique. Estimation indicative : le prix réel dépend de l'état du bien et de l'accès au chantier.</div></div><div class="er e113"><div style="font-size:34px;line-height:1.2">Entre 10 200 € et 20 400 €</div><div style="margin-top:10px;font-size:15px;line-height:1.5;color:#DCE4F2">Rafraîchissement, 60 à 100 m², gamme économique. Estimation indicative : le prix réel dépend de l'état du bien et de l'accès au chantier.</div></div><div class="er e114"><div style="font-size:34px;line-height:1.2">Entre 15 300 € et 30 600 €</div><div style="margin-top:10px;font-size:15px;line-height:1.5;color:#DCE4F2">Rafraîchissement, Plus de 100 m², gamme économique. Estimation indicative : le prix réel dépend de l'état du bien et de l'accès au chantier.</div></div><div class="er e121"><div style="font-size:34px;line-height:1.2">Entre 3 000 € et 6 000 €</div><div style="margin-top:10px;font-size:15px;line-height:1.5;color:#DCE4F2">Rafraîchissement, Moins de 30 m², gamme confort. Estimation indicative : le prix réel dépend de l'état du bien et de l'accès au chantier.</div></div><div class="er e122"><div style="font-size:34px;line-height:1.2">Entre 6 800 € et 13 500 €</div><div style="margin-top:10px;font-size:15px;line-height:1.5;color:#DCE4F2">Rafraîchissement, 30 à 60 m², gamme confort. Estimation indicative : le prix réel dépend de l'état du bien et de l'accès au chantier.</div></div><div class="er e123"><div style="font-size:34px;line-height:1.2">Entre 12 000 € et 24 000 €</div><div style="margin-top:10px;font-size:15px;line-height:1.5;color:#DCE4F2">Rafraîchissement, 60 à 100 m², gamme confort. Estimation indicative : le prix réel dépend de l'état du bien et de l'accès au chantier.</div></div><div class="er e124"><div style="font-size:34px;line-height:1.2">Entre 18 000 € et 36 000 €</div><div style="margin-top:10px;font-size:15px;line-height:1.5;color:#DCE4F2">Rafraîchissement, Plus de 100 m², gamme confort. Estimation indicative : le prix réel dépend de l'état du bien et de l'accès au chantier.</div></div><div class="er e131"><div style="font-size:34px;line-height:1.2">Entre 3 900 € et 7 800 €</div><div style="margin-top:10px;font-size:15px;line-height:1.5;color:#DCE4F2">Rafraîchissement, Moins de 30 m², gamme premium. Estimation indicative : le prix réel dépend de l'état du bien et de l'accès au chantier.</div></div><div class="er e132"><div style="font-size:34px;line-height:1.2">Entre 8 800 € et 17 600 €</div><div style="margin-top:10px;font-size:15px;line-height:1.5;color:#DCE4F2">Rafraîchissement, 30 à 60 m², gamme premium. Estimation indicative : le prix réel dépend de l'état du bien et de l'accès au chantier.</div></div><div class="er e133"><div style="font-size:34px;line-height:1.2">Entre 15 600 € et 31 200 €</div><div style="margin-top:10px;font-size:15px;line-height:1.5;color:#DCE4F2">Rafraîchissement, 60 à 100 m², gamme premium. Estimation indicative : le prix réel dépend de l'état du bien et de l'accès au chantier.</div></div><div class="er e134"><div style="font-size:34px;line-height:1.2">Entre 23 400 € et 46 800 €</div><div style="margin-top:10px;font-size:15px;line-height:1.5;color:#DCE4F2">Rafraîchissement, Plus de 100 m², gamme premium. Estimation indicative : le prix réel dépend de l'état du bien et de l'accès au chantier.</div></div><div class="er e211"><div style="font-size:34px;line-height:1.2">Entre 13 600 € et 20 400 €</div><div style="margin-top:10px;font-size:15px;line-height:1.5;color:#DCE4F2">Rénovation complète, Moins de 30 m², gamme économique. Estimation indicative : le prix réel dépend de l'état du bien et de l'accès au chantier.</div></div><div class="er e212"><div style="font-size:34px;line-height:1.2">Entre 30 600 € et 45 900 €</div><div style="margin-top:10px;font-size:15px;line-height:1.5;color:#DCE4F2">Rénovation complète, 30 à 60 m², gamme économique. Estimation indicative : le prix réel dépend de l'état du bien et de l'accès au chantier.</div></div><div class="er e213"><div style="font-size:34px;line-height:1.2">Entre 54 400 € et 81 600 €</div><div style="margin-top:10px;font-size:15px;line-height:1.5;color:#DCE4F2">Rénovation complète, 60 à 100 m², gamme économique. Estimation indicative : le prix réel dépend de l'état du bien et de l'accès au chantier.</div></div><div class="er e214"><div style="font-size:34px;line-height:1.2">Entre 81 600 € et 122 400 €</div><div style="margin-top:10px;font-size:15px;line-height:1.5;color:#DCE4F2">Rénovation complète, Plus de 100 m², gamme économique. Estimation indicative : le prix réel dépend de l'état du bien et de l'accès au chantier.</div></div><div class="er e221"><div style="font-size:34px;line-height:1.2">Entre 16 000 € et 24 000 €</div><div style="margin-top:10px;font-size:15px;line-height:1.5;color:#DCE4F2">Rénovation complète, Moins de 30 m², gamme confort. Estimation indicative : le prix réel dépend de l'état du bien et de l'accès au chantier.</div></div><div class="er e222"><div style="font-size:34px;line-height:1.2">Entre 36 000 € et 54 000 €</div><div style="margin-top:10px;font-size:15px;line-height:1.5;color:#DCE4F2">Rénovation complète, 30 à 60 m², gamme confort. Estimation indicative : le prix réel dépend de l'état du bien et de l'accès au chantier.</div></div><div class="er e223"><div style="font-size:34px;line-height:1.2">Entre 64 000 € et 96 000 €</div><div style="margin-top:10px;font-size:15px;line-height:1.5;color:#DCE4F2">Rénovation complète, 60 à 100 m², gamme confort. Estimation indicative : le prix réel dépend de l'état du bien et de l'accès au chantier.</div></div><div class="er e224"><div style="font-size:34px;line-height:1.2">Entre 96 000 € et 144 000 €</div><div style="margin-top:10px;font-size:15px;line-height:1.5;color:#DCE4F2">Rénovation complète, Plus de 100 m², gamme confort. Estimation indicative : le prix réel dépend de l'état du bien et de l'accès au chantier.</div></div><div class="er e231"><div style="font-size:34px;line-height:1.2">Entre 20 800 € et 31 200 €</div><div style="margin-top:10px;font-size:15px;line-height:1.5;color:#DCE4F2">Rénovation complète, Moins de 30 m², gamme premium. Estimation indicative : le prix réel dépend de l'état du bien et de l'accès au chantier.</div></div><div class="er e232"><div style="font-size:34px;line-height:1.2">Entre 46 800 € et 70 200 €</div><div style="margin-top:10px;font-size:15px;line-height:1.5;color:#DCE4F2">Rénovation complète, 30 à 60 m², gamme premium. Estimation indicative : le prix réel dépend de l'état du bien et de l'accès au chantier.</div></div><div class="er e233"><div style="font-size:34px;line-height:1.2">Entre 83 200 € et 124 800 €</div><div style="margin-top:10px;font-size:15px;line-height:1.5;color:#DCE4F2">Rénovation complète, 60 à 100 m², gamme premium. Estimation indicative : le prix réel dépend de l'état du bien et de l'accès au chantier.</div></div><div class="er e234"><div style="font-size:34px;line-height:1.2">Entre 124 800 € et 187 200 €</div><div style="margin-top:10px;font-size:15px;line-height:1.5;color:#DCE4F2">Rénovation complète, Plus de 100 m², gamme premium. Estimation indicative : le prix réel dépend de l'état du bien et de l'accès au chantier.</div></div><div class="er e311"><div style="font-size:34px;line-height:1.2">Entre 22 100 € et 34 000 €</div><div style="margin-top:10px;font-size:15px;line-height:1.5;color:#DCE4F2">Rénovation lourde, Moins de 30 m², gamme économique. Estimation indicative : le prix réel dépend de l'état du bien et de l'accès au chantier.</div></div><div class="er e312"><div style="font-size:34px;line-height:1.2">Entre 49 700 € et 76 500 €</div><div style="margin-top:10px;font-size:15px;line-height:1.5;color:#DCE4F2">Rénovation lourde, 30 à 60 m², gamme économique. Estimation indicative : le prix réel dépend de l'état du bien et de l'accès au chantier.</div></div><div class="er e313"><div style="font-size:34px;line-height:1.2">Entre 88 400 € et 136 000 €</div><div style="margin-top:10px;font-size:15px;line-height:1.5;color:#DCE4F2">Rénovation lourde, 60 à 100 m², gamme économique. Estimation indicative : le prix réel dépend de l'état du bien et de l'accès au chantier.</div></div><div class="er e314"><div style="font-size:34px;line-height:1.2">Entre 132 600 € et 204 000 €</div><div style="margin-top:10px;font-size:15px;line-height:1.5;color:#DCE4F2">Rénovation lourde, Plus de 100 m², gamme économique. Estimation indicative : le prix réel dépend de l'état du bien et de l'accès au chantier.</div></div><div class="er e321"><div style="font-size:34px;line-height:1.2">Entre 26 000 € et 40 000 €</div><div style="margin-top:10px;font-size:15px;line-height:1.5;color:#DCE4F2">Rénovation lourde, Moins de 30 m², gamme confort. Estimation indicative : le prix réel dépend de l'état du bien et de l'accès au chantier.</div></div><div class="er e322"><div style="font-size:34px;line-height:1.2">Entre 58 500 € et 90 000 €</div><div style="margin-top:10px;font-size:15px;line-height:1.5;color:#DCE4F2">Rénovation lourde, 30 à 60 m², gamme confort. Estimation indicative : le prix réel dépend de l'état du bien et de l'accès au chantier.</div></div><div class="er e323"><div style="font-size:34px;line-height:1.2">Entre 104 000 € et 160 000 €</div><div style="margin-top:10px;font-size:15px;line-height:1.5;color:#DCE4F2">Rénovation lourde, 60 à 100 m², gamme confort. Estimation indicative : le prix réel dépend de l'état du bien et de l'accès au chantier.</div></div><div class="er e324"><div style="font-size:34px;line-height:1.2">Entre 156 000 € et 240 000 €</div><div style="margin-top:10px;font-size:15px;line-height:1.5;color:#DCE4F2">Rénovation lourde, Plus de 100 m², gamme confort. Estimation indicative : le prix réel dépend de l'état du bien et de l'accès au chantier.</div></div><div class="er e331"><div style="font-size:34px;line-height:1.2">Entre 33 800 € et 52 000 €</div><div style="margin-top:10px;font-size:15px;line-height:1.5;color:#DCE4F2">Rénovation lourde, Moins de 30 m², gamme premium. Estimation indicative : le prix réel dépend de l'état du bien et de l'accès au chantier.</div></div><div class="er e332"><div style="font-size:34px;line-height:1.2">Entre 76 000 € et 117 000 €</div><div style="margin-top:10px;font-size:15px;line-height:1.5;color:#DCE4F2">Rénovation lourde, 30 à 60 m², gamme premium. Estimation indicative : le prix réel dépend de l'état du bien et de l'accès au chantier.</div></div><div class="er e333"><div style="font-size:34px;line-height:1.2">Entre 135 200 € et 208 000 €</div><div style="margin-top:10px;font-size:15px;line-height:1.5;color:#DCE4F2">Rénovation lourde, 60 à 100 m², gamme premium. Estimation indicative : le prix réel dépend de l'état du bien et de l'accès au chantier.</div></div><div class="er e334"><div style="font-size:34px;line-height:1.2">Entre 202 800 € et 312 000 €</div><div style="margin-top:10px;font-size:15px;line-height:1.5;color:#DCE4F2">Rénovation lourde, Plus de 100 m², gamme premium. Estimation indicative : le prix réel dépend de l'état du bien et de l'accès au chantier.</div></div><div class="er e411"><div style="font-size:34px;line-height:1.2">Entre 17 000 € et 30 600 €</div><div style="margin-top:10px;font-size:15px;line-height:1.5;color:#DCE4F2">Salle de bain ou cuisine, Moins de 30 m², gamme économique. Estimation indicative : le prix réel dépend de l'état du bien et de l'accès au chantier.</div></div><div class="er e412"><div style="font-size:34px;line-height:1.2">Entre 38 200 € et 68 800 €</div><div style="margin-top:10px;font-size:15px;line-height:1.5;color:#DCE4F2">Salle de bain ou cuisine, 30 à 60 m², gamme économique. Estimation indicative : le prix réel dépend de l'état du bien et de l'accès au chantier.</div></div><div class="er e413"><div style="font-size:34px;line-height:1.2">Entre 68 000 € et 122 400 €</div><div style="margin-top:10px;font-size:15px;line-height:1.5;color:#DCE4F2">Salle de bain ou cuisine, 60 à 100 m², gamme économique. Estimation indicative : le prix réel dépend de l'état du bien et de l'accès au chantier.</div></div><div class="er e414"><div style="font-size:34px;line-height:1.2">Entre 102 000 € et 183 600 €</div><div style="margin-top:10px;font-size:15px;line-height:1.5;color:#DCE4F2">Salle de bain ou cuisine, Plus de 100 m², gamme économique. Estimation indicative : le prix réel dépend de l'état du bien et de l'accès au chantier.</div></div><div class="er e421"><div style="font-size:34px;line-height:1.2">Entre 20 000 € et 36 000 €</div><div style="margin-top:10px;font-size:15px;line-height:1.5;color:#DCE4F2">Salle de bain ou cuisine, Moins de 30 m², gamme confort. Estimation indicative : le prix réel dépend de l'état du bien et de l'accès au chantier.</div></div><div class="er e422"><div style="font-size:34px;line-height:1.2">Entre 45 000 € et 81 000 €</div><div style="margin-top:10px;font-size:15px;line-height:1.5;color:#DCE4F2">Salle de bain ou cuisine, 30 à 60 m², gamme confort. Estimation indicative : le prix réel dépend de l'état du bien et de l'accès au chantier.</div></div><div class="er e423"><div style="font-size:34px;line-height:1.2">Entre 80 000 € et 144 000 €</div><div style="margin-top:10px;font-size:15px;line-height:1.5;color:#DCE4F2">Salle de bain ou cuisine, 60 à 100 m², gamme confort. Estimation indicative : le prix réel dépend de l'état du bien et de l'accès au chantier.</div></div><div class="er e424"><div style="font-size:34px;line-height:1.2">Entre 120 000 € et 216 000 €</div><div style="margin-top:10px;font-size:15px;line-height:1.5;color:#DCE4F2">Salle de bain ou cuisine, Plus de 100 m², gamme confort. Estimation indicative : le prix réel dépend de l'état du bien et de l'accès au chantier.</div></div><div class="er e431"><div style="font-size:34px;line-height:1.2">Entre 26 000 € et 46 800 €</div><div style="margin-top:10px;font-size:15px;line-height:1.5;color:#DCE4F2">Salle de bain ou cuisine, Moins de 30 m², gamme premium. Estimation indicative : le prix réel dépend de l'état du bien et de l'accès au chantier.</div></div><div class="er e432"><div style="font-size:34px;line-height:1.2">Entre 58 500 € et 105 300 €</div><div style="margin-top:10px;font-size:15px;line-height:1.5;color:#DCE4F2">Salle de bain ou cuisine, 30 à 60 m², gamme premium. Estimation indicative : le prix réel dépend de l'état du bien et de l'accès au chantier.</div></div><div class="er e433"><div style="font-size:34px;line-height:1.2">Entre 104 000 € et 187 200 €</div><div style="margin-top:10px;font-size:15px;line-height:1.5;color:#DCE4F2">Salle de bain ou cuisine, 60 à 100 m², gamme premium. Estimation indicative : le prix réel dépend de l'état du bien et de l'accès au chantier.</div></div><div class="er e434"><div style="font-size:34px;line-height:1.2">Entre 156 000 € et 280 800 €</div><div style="margin-top:10px;font-size:15px;line-height:1.5;color:#DCE4F2">Salle de bain ou cuisine, Plus de 100 m², gamme premium. Estimation indicative : le prix réel dépend de l'état du bien et de l'accès au chantier.</div></div><a class="btn" href="#devis" style="margin-top:20px;background:#F5B041;color:#2C334A">Obtenir mon devis précis gratuit</a><div style="margin-top:12px;font-size:12px;color:#B7C4DA">Montants d'exemple pour la maquette : à remplacer par les vrais tarifs de Passion Bât'Rénov.</div></div>
+</div>
+</div>
+
+<div style="max-width:1160px;margin:0 auto;padding:56px 24px 8px">
+<h2 style="margin:0 0 8px;font-size:34px;font-weight:400">Ce qui vous inquiète, nous le réglons</h2>
+<p style="margin:0 0 28px;font-size:17px;color:#4A5168">Prix, délais, malfaçons, chantier abandonné : voici nos réponses.</p>
+<div style="display:flex;flex-wrap:wrap;gap:20px"><div style="flex:1 1 250px;min-width:0;border:1px solid #D5DBE6;border-radius:16px;padding:24px;box-sizing:border-box"><div style="font-size:21px;margin-bottom:8px">Peur du prix</div><div style="font-size:16px;line-height:1.5;color:#4A5168">Devis détaillé poste par poste, signé avant le début des travaux. Pas de mauvaise surprise.</div></div><div style="flex:1 1 250px;min-width:0;border:1px solid #D5DBE6;border-radius:16px;padding:24px;box-sizing:border-box"><div style="font-size:21px;margin-bottom:8px">Peur des retards</div><div style="font-size:16px;line-height:1.5;color:#4A5168">Planning écrit au devis, suivi par votre chef de projet. [PÉNALITÉS DE RETARD : À CONFIRMER]</div></div><div style="flex:1 1 250px;min-width:0;border:1px solid #D5DBE6;border-radius:16px;padding:24px;box-sizing:border-box"><div style="font-size:21px;margin-bottom:8px">Peur des malfaçons</div><div style="font-size:16px;line-height:1.5;color:#4A5168">Artisans Qualibat et RGE, réception de chantier avec vous. Assurance décennale : [À CONFIRMER].</div></div><div style="flex:1 1 250px;min-width:0;border:1px solid #D5DBE6;border-radius:16px;padding:24px;box-sizing:border-box"><div style="font-size:21px;margin-bottom:8px">Peur de l'abandon de chantier</div><div style="font-size:16px;line-height:1.5;color:#4A5168">Un seul interlocuteur responsable de tous les corps de métier, du premier jour à la remise des clés.</div></div></div>
+</div>
+
+<div style="max-width:1160px;margin:0 auto;padding:72px 24px 24px">
+<h2 style="margin:0 0 8px;font-size:36px;font-weight:400">Nos chantiers : avant et après</h2>
+<p style="margin:0 0 32px;font-size:17px;color:#4A5168">Chaque réalisation avec les travaux faits et la ville. <span style="font-size:13px">(Photos libres de droits, à remplacer par leurs vraies photos.)</span></p>
+<div style="display:flex;flex-wrap:wrap;gap:32px">
+<div style="flex:1 1 480px;min-width:0"><div style="display:flex;gap:10px"><div style="flex:1 1 200px;min-width:0;aspect-ratio:4 / 3;background:#E8ECF3;border-radius:12px;overflow:hidden;position:relative"><img src="cuisine-avant.jpg" alt="Cuisine en cours de rénovation" style="width:100%;height:100%;object-fit:cover;display:block"><span style="position:absolute;left:10px;top:10px;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:700;background:#2C334A;color:#fff">AVANT</span></div><div style="flex:1 1 200px;min-width:0;aspect-ratio:4 / 3;background:#E8ECF3;border-radius:12px;overflow:hidden;position:relative"><img src="cuisine-apres.jpg" alt="Cuisine rénovée" style="width:100%;height:100%;object-fit:cover;display:block"><span style="position:absolute;left:10px;top:10px;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:700;background:#F5B041;color:#2C334A">APRÈS</span></div></div><div style="margin-top:12px;font-size:19px">Cuisine ouverte · [VILLE]</div><div style="font-size:15px;color:#4A5168;margin-top:4px">Travaux : [CLOISON, SOLS, PLOMBERIE]. Durée : [X] semaines.</div></div><div style="flex:1 1 480px;min-width:0"><div style="display:flex;gap:10px"><div style="flex:1 1 200px;min-width:0;aspect-ratio:4 / 3;background:#E8ECF3;border-radius:12px;overflow:hidden;position:relative"><img src="sejour-avant.jpg" alt="Séjour en chantier" style="width:100%;height:100%;object-fit:cover;display:block"><span style="position:absolute;left:10px;top:10px;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:700;background:#2C334A;color:#fff">AVANT</span></div><div style="flex:1 1 200px;min-width:0;aspect-ratio:4 / 3;background:#E8ECF3;border-radius:12px;overflow:hidden;position:relative"><img src="sejour-apres.jpg" alt="Séjour rénové" style="width:100%;height:100%;object-fit:cover;display:block"><span style="position:absolute;left:10px;top:10px;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:700;background:#F5B041;color:#2C334A">APRÈS</span></div></div><div style="margin-top:12px;font-size:19px">Salon et séjour · [VILLE]</div><div style="font-size:15px;color:#4A5168;margin-top:4px">Travaux : [PEINTURE, SOLS, ÉLECTRICITÉ]. Durée : [X] semaines.</div></div><div style="flex:1 1 480px;min-width:0"><div style="display:flex;gap:10px"><div style="flex:1 1 200px;min-width:0;aspect-ratio:4 / 3;background:#E8ECF3;border-radius:12px;overflow:hidden;position:relative"><img src="sdb-apres.jpg" alt="Salle de bain rénovée" style="width:100%;height:100%;object-fit:cover;display:block"><span style="position:absolute;left:10px;top:10px;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:700;background:#F5B041;color:#2C334A">APRÈS</span></div><div style="flex:1 1 200px;min-width:0;aspect-ratio:4 / 3;background:#E8ECF3;border-radius:12px;overflow:hidden;position:relative"><img src="hero.jpg" alt="Salle de bain rénovée : douche, vasque et carrelage" style="width:100%;height:100%;object-fit:cover;display:block"><span style="position:absolute;left:10px;top:10px;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:700;background:#F5B041;color:#2C334A">APRÈS</span></div></div><div style="margin-top:12px;font-size:19px">Salle de bain complète · [VILLE]</div><div style="font-size:15px;color:#4A5168;margin-top:4px">Travaux : [DÉMOLITION, PLOMBERIE, CARRELAGE]. Durée : [X] semaines.</div></div>
+</div>
+<div style="margin-top:36px;text-align:center"><a class="btn" href="#devis" style="background:#F5B041;color:#2C334A">Je veux le même résultat : devis gratuit</a></div>
+</div>
+
+<div style="max-width:1160px;margin:0 auto;padding:56px 24px 0">
+<h2 style="margin:0 0 8px;font-size:32px;font-weight:400">Nos artisans à l'œuvre</h2>
+<p style="margin:0 0 24px;font-size:17px;color:#4A5168">Des professionnels qualifiés, un chantier propre et suivi.</p>
+<div style="display:flex;flex-wrap:wrap;gap:16px">
+<div style="flex:1 1 280px;aspect-ratio:4 / 3;border-radius:16px;overflow:hidden"><img src="peintre.jpg" alt="Peintre en bâtiment au travail" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+<div style="flex:1 1 280px;aspect-ratio:4 / 3;border-radius:16px;overflow:hidden"><img src="fenetre.jpg" alt="Pose de fenêtre par un artisan" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+<div style="flex:1 1 280px;aspect-ratio:4 / 3;border-radius:16px;overflow:hidden"><img src="platriers.jpg" alt="Plâtriers sur un chantier de rénovation" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+</div>
+</div>
+<div style="max-width:1160px;margin:0 auto;padding:48px 24px">
+<h2 style="margin:0 0 24px;font-size:32px;font-weight:400">Ce que disent nos clients</h2>
+<div style="display:flex;flex-wrap:wrap;gap:20px">
+<div style="flex:1 1 300px;min-width:0;background:#F4F6F8;border-radius:16px;padding:28px;box-sizing:border-box"><div style="font-size:14px;color:#4A5168;margin-bottom:10px">Avis client · Travaux.com</div><div style="font-size:21px;line-height:1.4">« Très bonne communication et réactivité. »</div><div style="margin-top:12px;font-size:15px;color:#4A5168">E. Ménébrode</div></div>
+<div style="flex:1 1 300px;min-width:0;background:#F4F6F8;border-radius:16px;padding:28px;box-sizing:border-box"><div style="font-size:14px;color:#4A5168;margin-bottom:10px">Avis Google</div><div style="font-size:21px;line-height:1.4;color:#4A5168">[AVIS GOOGLE n°2 à recopier tel quel]</div><div style="margin-top:12px;font-size:15px;color:#4A5168">[PRÉNOM N.]</div></div>
+<div style="flex:1 1 300px;min-width:0;background:#F4F6F8;border-radius:16px;padding:28px;box-sizing:border-box"><div style="font-size:14px;color:#4A5168;margin-bottom:10px">Avis Google</div><div style="font-size:21px;line-height:1.4;color:#4A5168">[AVIS GOOGLE n°3 à recopier tel quel]</div><div style="margin-top:12px;font-size:15px;color:#4A5168">[PRÉNOM N.]</div></div>
+</div>
+<div style="margin-top:20px;font-size:16px;color:#4A5168">[NOTE]/5 sur [NOMBRE] avis · [NOMBRE] chantiers réalisés · [NOMBRE] ans d'expérience</div>
+</div>
+
+<div style="max-width:860px;margin:0 auto;padding:64px 24px 24px">
+<h2 style="margin:0 0 24px;font-size:32px;font-weight:400">Vos questions avant de nous appeler</h2>
+<div style="border-top:1px solid #D5DBE6;padding:20px 0"><div style="font-size:20px;margin-bottom:6px">Combien coûte une rénovation ?</div><div style="font-size:16px;line-height:1.6;color:#4A5168">Le prix dépend de l'état du logement et des finitions choisies. Notre devis est gratuit et établi sur place : vous connaissez le montant avant tout engagement. Repère de budget : [FOURCHETTE € PAR M², À VALIDER AVEC PASSION BÂT'RÉNOV].</div></div>
+<div style="border-top:1px solid #D5DBE6;padding:20px 0"><div style="font-size:20px;margin-bottom:6px">Combien de temps durent les travaux ?</div><div style="font-size:16px;line-height:1.6;color:#4A5168">[DURÉE MOYENNE PAR TYPE DE PROJET À RENSEIGNER]. Le planning est fixé au devis et suivi par votre chef de projet.</div></div>
+<div style="border-top:1px solid #D5DBE6;padding:20px 0"><div style="font-size:20px;margin-bottom:6px">Pouvez-vous m'aider pour les aides à la rénovation ?</div><div style="font-size:16px;line-height:1.6;color:#4A5168">Certains travaux d'isolation sont réalisés par une entreprise RGE. Nous vous indiquons ceux qui peuvent ouvrir droit à des aides selon votre situation.</div></div>
+<div style="border-top:1px solid #D5DBE6;border-bottom:1px solid #D5DBE6;padding:20px 0"><div style="font-size:20px;margin-bottom:6px">Dans quelles communes intervenez-vous ?</div><div style="font-size:16px;line-height:1.6;color:#4A5168">Les Yvelines, toute l'Île-de-France, l'Oise et l'Eure-et-Loir.</div></div>
+</div>
+
+<div style="max-width:1160px;margin:0 auto;padding:24px 24px 64px;display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start">
+<div style="flex:1 1 420px;min-width:0">
+<h2 style="margin:0 0 12px;font-size:32px;font-weight:400">Où intervenons-nous ?</h2>
+<p style="margin:0;font-size:17px;line-height:1.6;color:#4A5168">Basés dans les Yvelines, nous intervenons dans tout le 78, en Île-de-France, dans l'Oise et en Eure-et-Loir. Votre commune n'est pas citée ? Appelez-nous, nous vous répondons tout de suite.</p>
+</div>
+<div style="flex:1 1 420px;min-width:0;display:flex;flex-wrap:wrap;gap:10px;font-size:15px">
+<span style="padding:8px 16px;border-radius:999px;background:#F4F6F8">[VOTRE COMMUNE]</span><span style="padding:8px 16px;border-radius:999px;background:#F4F6F8">Yvelines (78)</span><span style="padding:8px 16px;border-radius:999px;background:#F4F6F8">Île-de-France</span><span style="padding:8px 16px;border-radius:999px;background:#F4F6F8">Oise (60)</span><span style="padding:8px 16px;border-radius:999px;background:#F4F6F8">Eure-et-Loir (28)</span>
+</div>
+</div>
+
+<div style="background:#2C334A;color:#fff;text-align:center">
+<div style="max-width:760px;margin:0 auto;padding:64px 24px">
+<h2 style="margin:0 0 12px;font-size:38px;font-weight:400;line-height:1.15">Prêt à lancer votre rénovation ?</h2>
+<p style="margin:0 0 28px;font-size:18px;color:#DCE4F2">Devis gratuit, déplacement inclus, sans engagement.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
+<a class="btn" href="#devis" style="background:#F5B041;color:#2C334A">Obtenir mon devis gratuit</a>
+<a class="btn" href="tel:+33175269152" style="border:2px solid #fff;color:#fff">01 75 26 91 52</a>
+</div>
+</div>
+</div>
+
+<div style="background:#1F2538;color:#C5CDE0;font-size:15px;line-height:1.7">
+<div style="max-width:1160px;margin:0 auto;padding:36px 24px 96px;display:flex;flex-wrap:wrap;gap:24px 48px;justify-content:space-between">
+<div>Passion Bât'Rénov<br>[ADRESSE À CONFIRMER]</div>
+<div>01 75 26 91 52<br>passionbatrenov@gmail.com</div>
+<div>Qualibat · RGE<br><a href="#devis" style="color:#C5CDE0">Rejoignez-nous : recrutement</a><br>Instagram · Facebook</div>
+</div>
+</div>
+
+<div class="mbar">
+<a class="btn" href="tel:+33175269152" style="flex:1;border:2px solid #2C334A;color:#2C334A">Appeler</a>
+<a class="btn" href="#devis" style="flex:1;background:#F5B041;color:#2C334A">Devis gratuit</a>
+</div>
+
+</div>
+</body></html>
